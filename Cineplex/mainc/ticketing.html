@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINE PLEX | MOVIE TICKETING</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, rgb(0, 5, 0), rgb(170, 49, 12));
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #movieForm {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+          
+            
+            
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        select,
+        input {
+            width: calc(100% - 16px);
+            /* Adjusted width for better presentation */
+            padding: 8px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #90ec45;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #244e7a;
+        }
+    </style>
+</head>
+
+<body>
+    <form id="movieForm" action="ticketing.php" method="post">
+        <div id="movieForm">
+            <h2>Movie Ticket Booking</h2>
+
+            <label for="movie">Select Movie:</label>
+            <select id="movie" name="movie" required>
+                <option value="" disabled selected>Select a Movie</option>
+                <option value="movie1">Movie 1</option>
+                <option value="movie2">Movie 2</option>
+                <option value="movie3">Movie 3</option>
+                <option value="movie4">Movie 4</option>
+                <option value="movie5">Movie 5</option>
+            </select>
+
+            <label for="ticketPrice">Ticket Price:</label>
+            <input type="text" id="ticketPrice" name="ticketPrice" readonly>
+
+            <label for="bookingDate">Booking Date:</label>
+            <input type="date" id="bookingDate" name="bookingDate" required>
+
+            <label for="bookingTime">Booking Time:</label>
+            <select id="bookingTime" name="bookingTime" required>
+                <option value="08:00 AM">8:00 AM</option>
+                <option value="1:00 PM">1:00 PM</option>
+                <option value="04:00 PM">4:00 PM</option>
+                <option value="11:00 PM">11:00 PM</option>
+            </select>
+
+            <label for="selectedseat">Select the seat number:</label>
+            <select id="selectedseat" name="selectedseat" required>
+                <!-- Seat options will be dynamically generated using JavaScript -->
+            </select>
+
+            <button type="button" onclick="calculateTicketPrice()">Calculate Ticket Price</button>
+            <button type="submit">Book Now</button>
+        </div>
+    </form>
+
+    <script>
+        var moviePrices = {
+            movie1: { price: 1000, availableSeats: 30, bookedSlots: [] },
+            movie2: { price: 800, availableSeats: 30, bookedSlots: [] },
+            movie3: { price: 600, availableSeats: 30, bookedSlots: [] },
+            movie4: { price: 700, availableSeats: 30, bookedSlots: [] },
+            movie5: { price: 1500, availableSeats: 30, bookedSlots: [] }
+        };
+
+        function calculateTicketPrice() {
+            var movieSelect = document.getElementById('movie');
+            var ticketPriceInput = document.getElementById('ticketPrice');
+            var selectedSeatSelect = document.getElementById('selectedseat');
+
+            var movie = movieSelect.value;
+
+            // Remove existing options
+            selectedSeatSelect.innerHTML = "";
+
+            if (moviePrices.hasOwnProperty(movie)) {
+                ticketPriceInput.value = moviePrices[movie].price;
+
+                // Generate seat options dynamically
+                for (var i = 1; i <= moviePrices[movie].availableSeats; i++) {
+                    var option = document.createElement('option');
+                    option.value = i;
+                    option.text = i;
+                    selectedSeatSelect.add(option);
+                }
+            } else {
+                ticketPriceInput.value = '';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEPLEX | PARKING</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url(a.jpg);
+             margin: 0;
+             background-size: cover;
+             background-position: center;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120vh; /* Set minimum height to 120vh */
+        }
+
+        #parking-form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        input, select, textarea {
+            width: calc(100% - 16px);
+            padding: 8px;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 40px; /* Reduced height for the textarea */
+        }
+
+        button {
+            background-color: #4caf50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .error {
+            color: red;
+        }
+
+        #slots {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-gap: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .slot {
+            padding: 10px;
+            background-color: #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <form id="parking-form" action="parking.php" method="post" onsubmit="bookSlot();">
+        <label for="date">Parking Date:</label>
+        <input type="date" id="date" name="date">
+
+        <label for="duration">Select Hours:</label>
+        <select id="duration" name="duration">
+
+            <option value="1">1 Hour</option>
+            <option value="2">2 Hours</option>
+            <option value="3">3 Hours</option>
+            <option value="4">4 Hours</option>
+            <option value="5">5 Hours</option>
+            <option value="6">6 Hours</option>
+            <option value="7">7 Hours</option>
+            <!-- Add more options as needed -->
+        </select>
+
+        <label for="slot">Select Parking Slot:</label>
+    <select id="slot" name="slot">
+            <!-- Add more options as needed -->
+            <!-- Added 30 slots -->
+            <option value="1">Slot 1</option>
+            <option value="2">Slot 2</option>
+            <option value="3">Slot 3</option>
+            <option value="4">Slot 4</option>
+            <option value="5">Slot 5</option>
+            <option value="6">Slot 6</option>
+            <option value="7">Slot 7</option>
+            <option value="8">Slot 8</option>
+            <option value="9">Slot 9</option>
+            <option value="10">Slot 10</option>
+            <option value="11">Slot 11</option>
+            <option value="12">Slot 12</option>
+            <option value="13">Slot 13</option>
+            <option value="14">Slot 14</option>
+            <option value="15">Slot 15</option>
+            <option value="16">Slot 16</option>
+            <option value="17">Slot 17</option>
+            <option value="18">Slot 18</option>
+            <option value="19">Slot 19</option>
+            <option value="20">Slot 20</option>
+            <option value="21">Slot 21</option>
+            <option value="22">Slot 22</option>
+            <option value="23">Slot 23</option>
+            <option value="24">Slot 24</option>
+            <option value="25">Slot 25</option>
+            <option value="26">Slot 26</option>
+            <option value="27">Slot 27</option>
+            <option value="28">Slot 28</option>
+            <option value="29">Slot 29</option>
+            <option value="30">Slot 30</option>
+        </select>
+
+        <label for="carNo">Car No.:</label>
+    <textarea id="carNo" rows="2" name="carNo"></textarea>
+
+        <button type="submit">Book Parking</button>
+
+
+        <div id="result"></div>
+
+        <div id="slots">
+            <!-- Updated grid layout with 30 slots -->
+            <div class="slot" id="slot1">Slot 1: Available</div>
+            <div class="slot" id="slot2">Slot 2: Available</div>
+            <div class="slot" id="slot3">Slot 3: Available</div>
+            <div class="slot" id="slot4">Slot 4: Available</div>
+            <div class="slot" id="slot5">Slot 5: Available</div>
+            <div class="slot" id="slot6">Slot 6: Available</div>
+            <div class="slot" id="slot7">Slot 7: Available</div>
+            <div class="slot" id="slot8">Slot 8: Available</div>
+            <div class="slot" id="slot9">Slot 9: Available</div>
+            <div class="slot" id="slot10">Slot 10: Available</div>
+            <div class="slot" id="slot11">Slot 11: Available</div>
+            <div class="slot" id="slot12">Slot 12: Available</div>
+            <div class="slot" id="slot13">Slot 13: Available</div>
+            <div class="slot" id="slot14">Slot 14: Available</div>
+            <div class="slot" id="slot15">Slot 15: Available</div>
+            <div class="slot" id="slot16">Slot 16: Available</div>
+            <div class="slot" id="slot17">Slot 17: Available</div>
+            <div class="slot" id="slot18">Slot 18: Available</div>
+            <div class="slot" id="slot19">Slot 19: Available</div>
+            <div class="slot" id="slot20">Slot 20: Available</div>
+            <div class="slot" id="slot21">Slot 21: Available</div>
+            <div class="slot" id="slot22">Slot 22: Available</div>
+            <div class="slot" id="slot23">Slot 23: Available</div>
+            <div class="slot" id="slot24">Slot 24: Available</div>
+            <div class="slot" id="slot25">Slot 25: Available</div>
+            <div class="slot" id="slot26">Slot 26: Available</div>
+            <div class="slot" id="slot27">Slot 27: Available</div>
+            <div class="slot" id="slot28">Slot 28: Available</div>
+            <div class="slot" id="slot29">Slot 29: Available</div>
+            <div class="slot" id="slot30">Slot 30: Available</div>
+        </div>
+    </form>
+
+    <script>
+       
+    var availableSlots = {
+        '1': true,
+        '2': true,
+        '3': true,
+        '4': true,
+        '5': true,
+        '6': true,
+        '7': true,
+        '8': true,
+        '9': true,
+        '10': true,
+        '11': true,
+        '12': true,
+        '13': true,
+        '14': true,
+        '15': true,
+        '16': true,
+        '17': true,
+        '18': true,
+        '19': true,
+        '20': true,
+        '21': true,
+        '22': true,
+        '23': true,
+        '24': true,
+        '25': true,
+        '26': true,
+        '27': true,
+        '28': true,
+        '29': true,
+        '30': true
+    };
+
+    function bookSlot() {
+        var date = document.getElementById("date").value;
+        var duration = parseInt(document.getElementById("duration").value);
+        var selectedSlot = document.getElementById("slot").value;
+        var carNo = document.getElementById("carNo").value;
+
+        // Check if the selected slot is available
+        if (availableSlots[selectedSlot]) {
+            // Update available slots and display success message
+            availableSlots[selectedSlot] = false;
+            document.getElementById("result").innerHTML = `Parking booked for ${duration} hours on ${date}.`;
+
+            // Update the slot status
+            document.getElementById(`slot${selectedSlot}`).innerHTML = `Slot ${selectedSlot}: Booked (Car No: ${carNo})`;
+            document.getElementById(`slot${selectedSlot}`).style.backgroundColor = '#ff8080';
+        } else {
+            // Display error message if the selected slot is not available
+            document.getElementById("result").innerHTML = `<span class="error">Slot ${selectedSlot} is not available for ${duration} hours on ${date}.</span>`;
+        }
+
+        // Prevent the form from submitting to the action URL
+        return false;
+    }
+</script>
+  
+</body>
+</html>

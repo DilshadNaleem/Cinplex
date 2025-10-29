@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="contactus.css">
+    <style>
+      
+    </style>
+    <title>CINEPLEX | CONTACT US</title>
+</head>
+<body>
+    <div class="wrapper">
+        <nav class="nav">
+            <div id="logo-container">
+                <a href="#" id="logo">C I N E | P L E X</a>
+            </div>
+
+
+            <div id="menu">
+                <a href="home.html">Home</a>
+                <a href="contactus.html">Contact Us</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="movies.php">Movies</a>
+                <a class="Parking" href="parking.html">Parking</a>
+                <a class="Ticketing" href="buyticketing.php">Buy Ticket</a>
+                <a class="Login" href="main.html">Logout</a>
+                <a class="AdminLogin" href="AdminLogin.html">Admin Login</a>
+               
+            </div>
+        </nav>
+        <form action="mainfeedback.php" method="post" onsubmit="return validateContactForm()">
+            <section class="contact-form"> 
+                <h1 class="heading">Contact Us</h1>
+                <div class="contactForm">
+
+            <label for="name"></label>
+            <input type="text" id="name" name="name"class="input" placeholder="your Name"><br>
+            <div id="name-error" class="error-message"></div>
+
+            <label for="email"></label>
+            <input type="email" id="email" name="email"class="input" placeholder="your Email"><br>
+            <div id="emai-error" class="error-message"></div>
+        
+            <label for="subject"></label>
+            <input type="subject" id="subject" name="subject"class="input" placeholder="Subject"><br>
+            <div id="subject-error" class="error-message"></div>
+        
+
+            <label for="message"></label>
+            <input type="message" id="message" name="message"class="input" placeholder="Message"><br>
+            <div id="Message" class="error-message"></div>
+    
+            <input type="submit" class="input submit"  name="submit" value="Submit">
+        </form>
+        <div class="map-container">
+            <div class="mapBg"></div>
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.0416932208586!2d79.85776837410035!3d6.885609518851298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25bc4fdc4eac3%3A0xfde7cffd35d72eb9!2sICBT%20Campus!5e0!3m2!1sen!2slk!4v1708584645295!5m2!1sen!2slk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+    </form>
+
+  
+        
+           
+        
+              
+           </section>
+          
+        <footer id="picassoFooter">
+            <div class="footer-navigation">
+                <h3>Quick Links</h3>
+                <ul class="quicklink">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="contactus.html">contact us</a></li>
+                    <li><a href="movies.php">movies</a></li>
+                    <li><a href="parking.html">parking</a></li>
+                    <li><a href="buyticketing.php">Buy Ticket</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@Cinepluxkandy.com</p>
+                <p>Phone: 011 2322 4567</p>
+                <h3>our branches</h3>
+                <p>kandy</p>
+                <p>colombo</p>
+                
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="https://facebook.com" class="fa fa-facebook"></a>
+                    <a href="https://twitter.com" class="fa fa-twitter"></a>
+                    <a href="https://instagram.com" class="fa fa-instagram"></a>
+                </div>
+            </div>
+            <div id="logo-container">
+                <a href="" id="logo">C I N E | P L U S</a>
+            </div>
+        </footer>
+        
+
+      <script>
+        
+        function validateContactForm() {
+    clearValidationMessage("name");
+    clearValidationMessage("email");
+    clearValidationMessage("subject");
+    clearValidationMessage("message");
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var subject = document.getElementById("subject").value;
+    var message = document.getElementById("message").value;
+
+    if (name.trim() === "") {
+        displayValidationMessage("name", "Please enter your name.");
+        return false;
+    }
+
+    if (email.trim() === "") {
+        displayValidationMessage("email", "Please enter your email.");
+        return false;
+    }
+
+    if (subject.trim() === "") {
+        displayValidationMessage("subject", "Please enter your subject.");
+        return false;
+    }
+
+    if (message.trim() === "") {
+        displayValidationMessage("message", "Please enter your message.");
+        return false;
+    }
+
+    
+
+    alert("Submitted successfully!");
+    return true;
+}
+
+function displayValidationMessage(elementId, message) {
+    var errorMessageContainer = document.getElementById(elementId + "-error");
+    errorMessageContainer.innerText = message;
+}
+
+function clearValidationMessage(elementId) {
+    var errorMessageContainer = document.getElementById(elementId + "-error");
+    errorMessageContainer.innerText = "";
+}
+</script>
+
+     
+</body>
+</html>

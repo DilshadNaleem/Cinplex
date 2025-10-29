@@ -1,0 +1,471 @@
+  /* POPPINS FONT */
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+      background: url("a.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      overflow-y: auto;
+      margin-top: -25px;
+  }
+
+  .wrapper {
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+min-height: 120vh;
+background: rgba(39, 39, 39, 0.4);
+
+
+
+.footer-navigation, .footer-contact, .footer-social {
+margin: 10px;
+}
+
+.footer-navigation h3, .footer-contact h3, .footer-social h3 {
+color: #b40c0c;
+margin-bottom: 15px;
+}
+
+.footer-navigation ul, .footer-social .social-icons {
+list-style: none;
+padding: 0;
+}
+
+.footer-navigation ul li, .social-icon {
+margin-bottom: 10px;
+transition: transform 0.2s ease-in-out;
+}
+
+.footer-navigation ul li a, .social-icon {
+color: #ffffff;
+text-decoration: none;
+}
+
+.social-icons a{
+font-size: 35px;
+margin: 0 10px;
+
+}
+.social-icons a:hover{
+color: red;
+
+
+}
+.quicklink li a:hover{
+color: red;
+}
+}
+  .nav {
+      position: fixed;
+      top: 0;
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      height: 100px;
+      line-height: 100px;
+      background: linear-gradient(rgba(39, 39, 39, 0.6), transparent);
+      z-index: 100;
+  }
+
+  .nav-logo p {
+      color: white;
+      font-size: 25px;
+      font-weight: 600;
+  }
+
+  .nav-menu ul {
+      display: flex;
+  }
+
+  .nav-menu ul li {
+      list-style-type: none;
+  }
+
+  .nav-menu ul li .link {
+      text-decoration: none;
+      font-weight: 500;
+      color: #fff;
+      padding-bottom: 15px;
+      margin: 0 25px;
+  }
+
+
+
+  header {
+      color: #fff;
+      font-size: 30px;
+      text-align: center;
+      padding: 10px 0 30px 0;
+  }
+
+
+
+
+  
+
+ 
+  @media only screen and (max-width: 786px) {
+      .nav-button {
+          display: none;
+      }
+
+      .nav-menu.responsive {
+          top: 100px;
+      }
+
+      .nav-menu {
+          position: absolute;
+          top: -800px;
+          display: flex;
+          justify-content: center;
+          background: rgba(255, 255, 255, 0.2);
+          width: 100%;
+          height: 90vh;
+          backdrop-filter: blur(20px);
+          transition: .3s;
+      }
+      
+    
+  }
+
+  @media only screen and (max-width: 540px) {
+      .wrapper {
+          min-height: 100vh;
+      }
+
+      .form-box {
+          width: 100%;
+          height: 500px;
+      }
+
+      .register-container, .login-container {
+          width: 100%;
+          padding: 0 20px;
+      }
+
+      .register-container .two-forms {
+          flex-direction: column;
+          gap: 0;
+      }
+  }
+  #logo {
+      color: #f00;
+      font-size: 30px;
+      font-weight: bold;
+      /* Added to make the text bold */
+      text-decoration: none;
+      margin-left: 20px;
+  }
+
+
+
+  #menu {
+      margin: 0 auto;
+      font-size: 5px;
+  }
+
+  #menu a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 18px;
+      transition: color 0.3s, border-bottom 0.3s;
+      /* Added transition for border-bottom */
+      position: relative;
+  }
+
+  #menu a:hover {
+      color: #f00;
+      border-bottom: 2px solid #f00;
+      /* Added border-bottom on hover */
+  }
+
+
+
+
+:root{
+--bodyBg:#000000;
+--formBg:rgba(255, 255, 255, 0.3);
+--textColor:#000000;
+--primaryColor:#961a1a;
+--paraColor:#000000;
+--paraColor:#000000;
+
+}
+
+
+
+
+section{
+display: flex;
+flex-direction: column;
+text-align: center;
+width: 90%;
+max-width: 550px;
+margin: auto;
+margin-top: 2em;
+
+
+}
+
+
+
+
+.heading,.sub-heading{
+font-size: 2.5em;
+padding: 30px 0 50px 0;  /* Adjust the padding-bottom value to decrease the gap */
+overflow-y: auto;
+}
+
+.heading{
+color: rgb(191, 201, 186);
+font-size: 2.5em;
+padding:  90px 20px 30px 20px; /* Adjust the padding-bottom value to decrease the gap */
+overflow-y: auto;
+}
+
+
+
+.contactForm{
+contactForm{
+display: grid;
+gap: 3em;
+}
+}
+
+form{
+width: 100%;
+margin-top: 0em;
+}
+
+
+
+
+.input{
+width: 95%;
+max-width: 700px;
+border: none;
+font-size: .9rem;
+padding: 1em;
+outline: none;
+background-color: var(--formBg);
+color: var(--paraColor);
+border-radius: 10px;
+border: 1px solid rgb(114, 0, 0);
+margin-bottom: 1em;
+
+}
+
+.input:focus{
+border: 1px solid var(--primaryColor);
+}
+
+.input::placeholder{
+text-transform: capitalize;
+color: #000000;
+}
+
+.submit{
+background-color: var(--primaryColor);
+border: none;
+color: var(--textColor);
+font-weight: bold;
+cursor: pointer;
+width: 100%;
+}
+
+.map-container {
+position: relative;
+width: 100%;
+height: 500px;
+align-items: center;
+justify-content: center;
+display: flex;
+margin-bottom: 20px; /* Adjust the margin-bottom value based on your preference */
+}
+
+.mapBg{
+position: absolute;
+background-color: transparent;
+top: 0;
+right: 0;
+width: 200px;
+height: 90%;
+border-radius: 20px;
+}
+
+.map{
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 100%;
+}
+
+.map iframe{
+width: 100%;
+height: 100%;
+}
+
+.contactMethod{
+display: flex;
+flex-direction: column;
+margin-top: 2em;
+text-align: left;
+}
+
+.method{
+display: flex;
+align-items: center;
+}
+
+.contactIcon{
+font-size: 2rem;
+color: var(--primaryColor);
+width: 70px;
+}
+
+@media screen and (min-width:800px) {
+section{
+  max-width: 1100px;
+}
+.contactForm{
+  grid-template-columns: 1fr 1fr;
+}   
+
+.contactMethod{
+  flex-direction: row;
+  justify-content: space-between;
+}
+}
+
+.Parking,.Ticketing {
+      padding: 5px 13px;
+      background-color: #00093c  
+  }
+  
+
+.Login:hover,
+  .Ticketing:hover,
+  .Parking:hover,
+  .AdminLogin:hover {
+      background-color: black;
+  }.Login{
+      
+      background-color: rgb(182, 32, 32);
+      color: rgb(255, 255, 255);
+     
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+      margin-left: 10px;
+
+  }
+
+ .Login:hover {
+      background-color:black;
+  }
+
+  .text{
+      color: #fff;
+      text-align: center;
+  }
+ 
+  
+  .para{
+      color: #fff;
+      background-color: rgb(17, 23, 83);
+      padding: 10px;
+      text-align: center;
+  }
+  .error-message {
+          color: rgb(255, 255, 255);
+       
+         
+          font-size: 12px;
+          margin-top: 5px;
+      }
+
+      .Login {
+background-color: rgb(182, 32, 32);
+color: rgb(255, 255, 255);
+padding: 6px 20px;
+border: none;
+cursor: pointer;
+transition: background-color 0.3s, color 0.3s;
+margin-left: 6px;
+margin-right: 3px; /* Adjust the margin-right value to decrease the gap */
+border-radius: 20px;
+}
+  
+  #picassoFooter{
+background: linear-gradient(to right, #00093c, #2d0b00);
+color: #ffffff;
+padding: 40px;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-around;
+align-items: center;
+font-family: 'Arial', sans-serif;
+width: 100%;
+}
+
+.footer-navigation, .footer-contact, .footer-social {
+margin: 10px;
+}
+
+.footer-navigation h3, .footer-contact h3, .footer-social h3 {
+color: #b40c0c;
+margin-bottom: 15px;
+}
+
+.footer-navigation ul, .footer-social .social-icons {
+list-style: none;
+padding: 0;
+}
+
+.footer-navigation ul li, .social-icon {
+margin-bottom: 10px;
+transition: transform 0.2s ease-in-out;
+}
+
+.footer-navigation ul li a, .social-icon {
+color: #ffffff;
+text-decoration: none;
+}
+
+.social-icons a{
+font-size: 35px;
+margin: 0 10px;
+
+}
+.social-icons a:hover{
+color: red;
+
+
+}
+.quicklink li a:hover{
+color: red;
+}
+.AdminLogin
+  {
+      background-color: rgb(182, 32, 32);
+      color: rgb(255, 255, 255);
+      padding: 6px 13px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+      border-radius: 20px;
+  
+  }

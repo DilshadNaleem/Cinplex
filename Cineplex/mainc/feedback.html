@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        /* POPPINS FONT */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: url("a.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            overflow-y: auto;
+        }
+
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 220vh;
+            background: rgba(39, 39, 39, 0.4);
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            height: 100px;
+            line-height: 100px;
+            background: linear-gradient(rgba(39, 39, 39, 0.6), transparent);
+            z-index: 100;
+        }
+
+        .nav-logo p {
+            color: white;
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .nav-menu ul {
+            display: flex;
+        }
+
+        .nav-menu ul li {
+            list-style-type: none;
+        }
+
+        .nav-menu ul li .link {
+            text-decoration: none;
+            font-weight: 500;
+            color: #fff;
+            padding-bottom: 15px;
+            margin: 0 25px;
+        }
+
+     
+
+        header {
+            color: #fff;
+            font-size: 30px;
+            text-align: center;
+            padding: 10px 0 30px 0;
+        }
+
+  
+
+      
+        
+
+       
+        @media only screen and (max-width: 786px) {
+            .nav-button {
+                display: none;
+            }
+
+            .nav-menu.responsive {
+                top: 100px;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: -800px;
+                display: flex;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.2);
+                width: 100%;
+                height: 90vh;
+                backdrop-filter: blur(20px);
+                transition: .3s;
+            }
+            
+          
+        }
+
+        @media only screen and (max-width: 540px) {
+            .wrapper {
+                min-height: 100vh;
+            }
+
+            .form-box {
+                width: 100%;
+                height: 500px;
+            }
+
+            .register-container, .login-container {
+                width: 100%;
+                padding: 0 20px;
+            }
+
+            .register-container .two-forms {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        #logo {
+            color: #f00;
+            font-size: 30px;
+            font-weight: bold;
+          
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+
+
+        #menu {
+            margin: 0 auto;
+        }
+
+        #menu a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 18px;
+            transition: color 0.3s, border-bottom 0.3s;
+         
+            position: relative;
+        }
+
+        #menu a:hover {
+            color: #f00;
+            border-bottom: 2px solid #f00;
+        
+        }
+
+
+      
+
+:root{
+    --bodyBg:#000000;
+    --formBg:rgba(255, 255, 255, 0.3);
+    --textColor:#000000;
+    --primaryColor:#961a1a;
+    --paraColor:#000000;
+    --paraColor:#000000;
+
+}
+
+
+
+
+section{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    width: 90%;
+    max-width: 550px;
+    margin: auto;
+    margin-top: 2em;
+    
+   
+}
+
+
+
+
+.heading,.sub-heading{
+    font-size: 2.5em;
+    padding: 30px 0 50px 0;  
+    overflow-y: auto;
+}
+
+.heading{
+    color: rgb(191, 201, 186);
+    font-size: 2.5em;
+    padding:  90px 20px 30px 20px; 
+    overflow-y: auto;
+}
+
+
+
+.contactForm{
+    contactForm{
+    display: grid;
+    gap: 3em;
+}
+}
+
+form{
+    width: 100%;
+    margin-top: 0px;
+    margin-bottom: 300px;
+}
+
+
+
+
+.input{
+    width: 95%;
+    max-width: 700px;
+    border: none;
+    font-size: .9rem;
+    padding: 1em;
+    outline: none;
+    background-color: var(--formBg);
+    color: var(--paraColor);
+    border-radius: 10px;
+    border: 1px solid rgb(114, 0, 0);
+    margin-bottom: 1em;
+
+}
+
+.input:focus{
+    border: 1px solid var(--primaryColor);
+}
+
+.input::placeholder{
+    text-transform: capitalize;
+    color: #000000;
+}
+
+.submit{
+    background-color: var(--primaryColor);
+    border: none;
+    color: var(--textColor);
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+.map-container{
+    position: relative;
+    width: 100%;
+    height: 500px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.mapBg{
+    position: absolute;
+    background-color: transparent;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 90%;
+    border-radius: 20px;
+}
+
+.map{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.map iframe{
+    width: 100%;
+    height: 100%;
+}
+
+.contactMethod{
+    display: flex;
+    flex-direction: column;
+    margin-top: 2em;
+    text-align: left;
+}
+
+.method{
+    display: flex;
+    align-items: center;
+}
+
+.contactIcon{
+    font-size: 2rem;
+    color: var(--primaryColor);
+    width: 70px;
+}
+
+@media screen and (min-width:800px) {
+    section{
+        max-width: 1100px;
+    }
+    .contactForm{
+        grid-template-columns: 1fr 1fr;
+    }   
+
+    .contactMethod{
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+footer{
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    background: linear-gradient(to right,#00093c,#2d0b00);
+    color: #fff;
+    padding: 100px 0 30px;
+     border-top-left-radius: 125px;
+     font-size: 13px;
+     line-height: 20px;
+}
+
+.Login{
+            
+            background-color: rgb(182, 32, 32);
+            color: rgb(255, 255, 255);
+           
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            margin-left: 10px;
+
+        }
+
+       .Login:hover {
+            background-color:black;
+        }
+
+        .text{
+            color: #fff;
+            text-align: center;
+        }
+       
+        
+        .para{
+            color: #fff;
+            background-color: rgb(17, 23, 83);
+            padding: 10px;
+            text-align: center;
+        }
+        .error-message {
+                color: rgb(255, 255, 255);
+             
+               
+                font-size: 12px;
+                margin-top: 5px;
+            }
+
+    </style>
+    <title>CINEPLEX | Login & Registration</title>
+</head>
+<body>
+    <div class="wrapper">
+        <nav class="nav">
+            <div id="logo-container">
+                <a href="#" id="logo">C I N E | P L E X</a>
+            </div>
+
+
+            <div id="menu">
+                <a href="home.html">Home</a>
+                <a href="contactus.html">Contact Us</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="movies.php">Movies</a>
+                <a class="Login" href="login.html">Login</a>
+            </div>   
+        </nav>
+        <form action="feedback.php" method="post" onsubmit="return validateContactForm()">
+            <section class="contact-form"> 
+                <h1 class="heading">Contact Us</h1>
+                <div class="contactForm">
+
+            <label for="name"></label>
+            <input type="text" id="name" name="name"class="input" placeholder="your Name"><br>
+            <div id="name-error" class="error-message"></div>
+
+            <label for="email"></label>
+            <input type="email" id="email" name="email"class="input" placeholder="your Email"><br>
+            <div id="emai-error" class="error-message"></div>
+        
+            <label for="subject"></label>
+            <input type="subject" id="subject" name="subject"class="input" placeholder="Subject"><br>
+            <div id="subject-error" class="error-message"></div>
+        
+
+            <label for="message"></label>
+            <input type="message" id="message" name="message"class="input" placeholder="Message"><br>
+            <div id="Message" class="error-message"></div>
+    
+            <input type="submit" class="input submit"  name="submit" value="Submit">
+        </form>
+        <div class="map-container">
+            <div class="mapBg"></div>
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.0416932208586!2d79.85776837410035!3d6.885609518851298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25bc4fdc4eac3%3A0xfde7cffd35d72eb9!2sICBT%20Campus!5e0!3m2!1sen!2slk!4v1708584645295!5m2!1sen!2slk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+    </form>
+
+    <div >
+
+            <div >
+        
+            <div class="contactMethod">
+                <div class="method">
+                    <i class="fa-solid fa-location-dot contactIcon"></i>
+                    <article class="text">
+                        <h1 class="sub-heading">Location</h1>
+                        <p class="para">2276 Lynn Ogden Lane Beaumont</p>
+                    </article>
+                </div>
+        
+                <div class="method">
+                    <i class="fa-solid fa-envelope contactIcon"></i>
+                    <article class="text">
+                        <h1 class="sub-heading">Email</h1>
+                        <p class="para">Email: programminginsider2021@gmail.com</p>
+                    </article>
+                </div>
+        
+                <div class="method">
+                    <i class="fa-solid fa-phone contactIcon"></i>
+                    <article class="text">
+                        <h1 class="sub-heading">Phone</h1>
+                        <p class="para">2276 Lynn Ogden Lane Beaumont</p>
+                        
+                    </article>
+                </div>
+                </div>
+            </div>
+           </section>
+        
+<footer>
+    <div class="row">
+        <div class="col">
+        
+        <p>This is created by althaf hussain and he is so smart</p>
+        </div>
+        <div class="col"></div>
+        <div class="col"></div>
+        <div class="col"></div>
+        <div class="col"></div>
+        <div class="col"></div>
+        
+</footer>
+      <script>
+        
+        function validateContactForm() {
+    clearValidationMessage("name");
+    clearValidationMessage("email");
+    clearValidationMessage("subject");
+    clearValidationMessage("message");
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var subject = document.getElementById("subject").value;
+    var message = document.getElementById("message").value;
+
+    if (name.trim() === "") {
+        displayValidationMessage("name", "Please enter your name.");
+        return false;
+    }
+
+    if (email.trim() === "") {
+        displayValidationMessage("email", "Please enter your email.");
+        return false;
+    }
+
+    if (subject.trim() === "") {
+        displayValidationMessage("subject", "Please enter your subject.");
+        return false;
+    }
+
+    if (message.trim() === "") {
+        displayValidationMessage("message", "Please enter your message.");
+        return false;
+    }
+
+    // Perform form submission logic here...
+
+    alert("Submitted successfully!");
+    return true;
+}
+
+function displayValidationMessage(elementId, message) {
+    var errorMessageContainer = document.getElementById(elementId + "-error");
+    errorMessageContainer.innerText = message;
+}
+
+function clearValidationMessage(elementId) {
+    var errorMessageContainer = document.getElementById(elementId + "-error");
+    errorMessageContainer.innerText = "";
+}
+</script>
+
+     
+</body>
+</html>

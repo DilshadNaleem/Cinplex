@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+   
+    <title>CINEPLEX|MOVIES</title>
+    <!-- Google Fonts Link For Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,0,0" />
+ 
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        /* POPPINS FONT */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+
+        
+
+        body {
+            background: url("a.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            overflow: hidden;
+          
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            display: flex;
+            justify-content:center;
+            width: 100%;
+            height: 100px;
+            line-height: 100px;
+            background: linear-gradient(rgba(39, 39, 39, 0.6), transparent);
+            z-index: 100;
+        }
+
+        #logo {
+            color: #f00;
+            font-size: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        #menu {
+            margin: 0 auto;
+            
+        }
+
+        #menu a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 18px;
+            transition: color 0.3s, border-bottom 0.3s;
+            position: relative;
+        }
+
+        #menu a:hover {
+            color: #f00;
+            border-bottom: 2px solid #f00;
+        }
+
+        .nav-menu-btn {
+            display: none;
+        }
+
+        @media only screen and (max-width: 786px) {
+            .nav-menu-btn {
+                display: flex;
+            }
+
+            .nav-menu.responsive {
+                top: 100px;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 800px;
+                display: flex;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.2);
+                width: 100%;
+                height: 90vh;
+                backdrop-filter: blur(20px);
+                transition: .3s;
+            }
+            
+           
+
+            
+        }
+
+        @media only screen and (max-width: 540px) {
+            .wrapper {
+                min-height: 100vh;
+            }
+        }
+
+         * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+       
+    }
+
+    .container {
+        max-width: 100%;
+        width: 100%;
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+
+    
+
+    .slider-wrapper {
+        position: relative;
+    }
+
+    .slider-wrapper .slide-button {
+        position: absolute;
+        top: 50%;
+        outline: none;
+        border: none;
+        height: 50px;
+        width: 50px;
+        z-index: 5;
+        color: #fff;
+        display: flex;
+        cursor: pointer;
+        font-size: 2.2rem;
+        background: #000;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transform: translateY(-50%);
+    }
+
+    .slider-wrapper .slide-button:hover {
+        background: #404040;
+    }
+
+    .slider-wrapper .slide-button#prev-slide {
+        left: -25px;
+        display: none;
+    }
+
+    .slider-wrapper .slide-button#next-slide {
+        right: -25px;
+    }
+
+    .slider-wrapper .image-list {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 18px;
+        font-size: 0;
+        list-style: none;
+        margin-bottom: 30px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .slider-wrapper .image-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .slider-wrapper .image-list .image-item {
+        width: 325px;
+        height: 400px;
+        object-fit: cover;
+    }
+
+    .container .slider-scrollbar {
+        height: 24px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+    }
+
+    .slider-scrollbar .scrollbar-track {
+        background: #ccc;
+        width: 100%;
+        height: 2px;
+        display: flex;
+        align-items: center;
+        border-radius: 4px;
+        position: relative;
+    }
+
+    .slider-scrollbar:hover .scrollbar-track {
+        height: 4px;
+    }
+
+    .slider-scrollbar .scrollbar-thumb {
+        position: absolute;
+        background: #000;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        height: 100%;
+        cursor: grab;
+        border-radius: inherit;
+    }
+
+    .slider-scrollbar .scrollbar-thumb:active {
+        cursor: grabbing;
+        height: 8px;
+        top: -2px;
+    }
+
+    .slider-scrollbar .scrollbar-thumb::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -10px;
+        bottom: -10px;
+    }
+
+    /* Styles for mobile and tablets */
+    @media only screen and (max-width: 1023px) {
+        .slider-wrapper .slide-button {
+            display: none !important;
+        }
+
+        .slider-wrapper .image-list {
+            gap: 10px;
+            margin-bottom: 15px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .slider-wrapper .image-list .image-item {
+            width: 280px;
+            height: 380px;
+        }
+
+        .slider-scrollbar .scrollbar-thumb {
+            width: 20%;
+        }
+    }
+    .Login {
+    background-color: rgb(182, 32, 32);
+    color: rgb(255, 255, 255);
+    padding: 6px 20px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    margin-left: 6px;
+    margin-right: 3px; /* Adjust the margin-right value to decrease the gap */
+    border-radius: 20px;
+}
+       .Login:hover {
+            background-color:black;
+        }
+        .upcoming {
+            text-align: center;
+            font-size: 20px;
+            color:rgb(37, 5, 5);
+            background-color:  rgba(255, 255, 255, 0.15);;
+            padding: 10px;
+            margin-top: 100px;
+        }
+        footer{
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    background: linear-gradient(to right,#00093c,#2d0b00);
+    color: #fff;
+    padding: 100px 0 30px;
+     border-top-left-radius: 125px;
+     font-size: 13px;
+     line-height: 20px;
+}
+
+       
+
+        .Login:hover,
+        .Ticketing:hover,
+        .Parking:hover,
+        .AdminLogin:hover {
+            background-color: black;
+        }
+  
+    </style>
+    <title>Ludiflex | Login & Registration</title>
+</head>
+<body>
+    <div class="wrapper">
+        <nav class="nav">
+            <div id="logo-container">
+                <a href="#" id="logo">C I N E | P L E X</a>
+            </div>
+
+            <div id="menu">
+                <a href="main.html">Home</a>
+                <a href="mainfeedback.html">Contact Us</a>
+                <a href="mainaboutus.html">About Us</a>
+                <a href="mainmovies.html">Movies</a>
+              
+                <a class="Login" href="mainlogin.html">Login</a>
+                
+            </div>
+
+            <div class="nav-menu-btn">
+                <i class="bx bx-menu" onclick="myMenuFunction()"></i>
+            </div>
+        </nav>
+    </div>
+    <div class="container">
+        <div class="slider-wrapper">
+            <button id="prev-slide" class="slide-button material-symbols-rounded">
+                chevron_left
+            </button>
+            <h1 class="upcoming">Upcoming movies</h1>
+            <ul class="image-list">
+                <img class="image-item" src="coming soon/h.jpg" alt="img-1" />
+                <img class="image-item" src="coming soon/i.jpg" alt="img-2" />
+                <img class="image-item" src="coming soon/j.jpg" alt="img-3" />
+                <img class="image-item" src="coming soon/k.jpg" alt="img-4" />
+                <img class="image-item" src="coming soon/l.jpg" alt="img-5" />
+             
+            </ul>
+           
+            <button id="next-slide" class="slide-button material-symbols-rounded">
+                chevron_right
+            </button>
+
+        </button>
+        <h1 class="upcoming">Upcoming movies</h1>
+        <ul class="image-list">
+            <img class="image-item" src="coming soon/h.jpg" alt="img-1" />
+            <img class="image-item" src="coming soon/i.jpg" alt="img-2" />
+            <img class="image-item" src="coming soon/j.jpg" alt="img-3" />
+            <img class="image-item" src="coming soon/k.jpg" alt="img-4" />
+            <img class="image-item" src="coming soon/l.jpg" alt="img-5" />
+         
+        </ul>
+       
+        <button id="next-slide" class="slide-button material-symbols-rounded">
+            chevron_right
+        </button>
+        </div>
+        <div class="slider-scrollbar">
+            <div class="scrollbar-track">
+                <div class="scrollbar-thumb"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+   
+
+
+    
+
+
+   
+
+    
+    
+
+
+
+    <script>
+        function myMenuFunction() {
+            var i = document.getElementById("navMenu");
+
+            if (i.className === "nav-menu") {
+                i.className += " responsive";
+            } else {
+                i.className = "nav-menu";
+            }
+        }
+        const initSlider = () => {
+            const imageList = document.querySelector(".slider-wrapper .image-list");
+            const slideButtons = document.querySelectorAll(".slider-wrapper .slide-button");
+            const sliderScrollbar = document.querySelector(".container .slider-scrollbar");
+            const scrollbarThumb = sliderScrollbar.querySelector(".scrollbar-thumb");
+            const maxScrollLeft = imageList.scrollWidth - imageList.clientWidth;
+
+            // Handle scrollbar thumb drag
+            scrollbarThumb.addEventListener("mousedown", (e) => {
+                const startX = e.clientX;
+                const thumbPosition = scrollbarThumb.offsetLeft;
+                const maxThumbPosition = sliderScrollbar.getBoundingClientRect().width - scrollbarThumb.offsetWidth;
+
+                // Update thumb position on mouse move
+                const handleMouseMove = (e) => {
+                    const deltaX = e.clientX - startX;
+                    const newThumbPosition = thumbPosition + deltaX;
+
+                    // Ensure the scrollbar thumb stays within bounds
+                    const boundedPosition = Math.max(0, Math.min(maxThumbPosition, newThumbPosition));
+                    const scrollPosition = (boundedPosition / maxThumbPosition) * maxScrollLeft;
+
+                    scrollbarThumb.style.left = `${boundedPosition}px`;
+                    imageList.scrollLeft = scrollPosition;
+                }
+
+                // Remove event listeners on mouse up
+                const handleMouseUp = () => {
+                    document.removeEventListener("mousemove", handleMouseMove);
+                    document.removeEventListener("mouseup", handleMouseUp);
+                }
+
+                // Add event listeners for drag interaction
+                document.addEventListener("mousemove", handleMouseMove);
+                document.addEventListener("mouseup", handleMouseUp);
+            });
+
+            // Slide images according to the slide button clicks
+            slideButtons.forEach(button => {
+                button.addEventListener("click", () => {
+                    const direction = button.id === "prev-slide" ? -1 : 1;
+                    const scrollAmount = imageList.clientWidth * direction;
+                    imageList.scrollBy({ left: scrollAmount, behavior: "smooth" });
+                });
+            });
+
+            // Show or hide slide buttons based on scroll position
+            const handleSlideButtons = () => {
+                slideButtons[0].style.display = imageList.scrollLeft <= 0 ? "none" : "flex";
+                slideButtons[1].style.display = imageList.scrollLeft >= maxScrollLeft ? "none" : "flex";
+            }
+
+            // Update scrollbar thumb position based on image scroll
+            const updateScrollThumbPosition = () => {
+                const scrollPosition = imageList.scrollLeft;
+                const thumbPosition = (scrollPosition / maxScrollLeft) * (sliderScrollbar.clientWidth - scrollbarThumb.offsetWidth);
+                scrollbarThumb.style.left = `${thumbPosition}px`;
+            }
+
+            // Call these two functions when image list scrolls
+            imageList.addEventListener("scroll", () => {
+                updateScrollThumbPosition();
+                handleSlideButtons();
+            });
+        }
+
+        window.addEventListener("resize", initSlider);
+        window.addEventListener("load", initSlider);
+    </script>
+</body>
+</html>
